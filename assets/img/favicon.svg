@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" width="64" height="40" role="img" aria-label="Max Ruby eye mark">
+  <title>Max Ruby eye mark</title>
+  <style>
+    /* Vermillion iris on the dark-navy default theme; this one hue also
+       holds up against the pale teal light theme, so the mark stays a
+       single file with no theme switch. */
+    :root { --g: #d64a32; }
+    .almond { fill: none; stroke: var(--g); stroke-width: 3.5; }
+    .iris   { fill: var(--g); }
+  </style>
+  <path class="almond" d="M4 20 Q 32 2 60 20 Q 32 38 4 20 Z"/>
+  <circle class="iris" cx="32" cy="20" r="9.5"/>
+  <circle cx="32" cy="20" r="3.4" fill="#f4f6f6"/>
+</svg>

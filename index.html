@@ -1,52 +1,383 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Max Ruby's Projects and Publications</title>
-
-	<link rel="stylesheet" type= "text/css" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Ruby — Image Scientist</title>
+<meta name="description" content="Max Ruby: computer vision and image science.">
+<link rel="canonical" href="https://max-ruby.github.io/Max-Ruby/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Max Ruby">
+<meta property="og:title" content="Max Ruby — Image Scientist">
+<meta property="og:description" content="Professional website for Max Ruby, image scientist.">
+<meta property="og:image" content="https://max-ruby.github.io/Max-Ruby/static/logo.png">
+<meta name="theme-color" content="#0a1626">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#cfe9e4">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>
+/* Set the theme before first paint so there is no flash of the wrong colours.
+   Dark is the default; only a stored choice from the toggle overrides it. */
+(function () {
+  try {
+    var stored = localStorage.getItem("mr-theme");
+    document.documentElement.dataset.theme = (stored === "light" || stored === "dark") ? stored : "dark";
+  } catch (e) { /* no localStorage (private mode) — fall back to the CSS default */ }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Max Ruby",
+  "jobTitle": "Image and vision scientist",
+  "address": { "@type": "Address", "addressRegion": "TX" },
+  "url": "https://max-ruby.github.io/Max-Ruby/",
+  "sameAs": [
+    "https://github.com/Max-Ruby",
+    "https://www.linkedin.com/in/max-ruby",
+    "https://github.com/Max-Ruby/RIFT",
+    "https://github.com/Max-Ruby/AI_Gen_Shmup"
+  ],
+  "workHistory": [
+    { "@type": "Employment", "employer": { "@type": "Organization", "name": "Omnisight Inc." }, "start": "2023-05", "end": "2025-10" },
+    { "@type": "Employment", "employer": { "@type": "Organization", "name": "L3Harris Technologies" }, "start": "2020-05", "end": "2022-07" }
+  ],
+  "publications": [
+    { "@type": "Article", "name": "The Mertens Unrolled Network (MU-Net): A High Dynamic Range Fusion Neural Network for Through the Windshield Driver Recognition", "publicationYear": "2020", "externalId": "arXiv:2002.12257" },
+    { "@type": "Article", "name": "Deep Back Projection for Sparse-View CT Reconstruction", "publicationYear": "2018", "externalId": "arXiv:1807.02370" }
+  ]
+}
+</script>
 </head>
 <body>
 
-      
-<div class="main">
-   
-      	<img src="static/logo.png">
-	<p>Welcome to Max Ruby's Website!</p>
-	<p>I am an Image Scientist who is currently spinning up a project related to Image Forensics.</p>
-	<p>This github page is a simple portfolio, and over time this will evolve into a more elaborate website.</p>
-	<h1>Academic work:</h1>
-	<p>What follows is the work that I did when I was a student. The descriptions of the research are in plain language. </p>
+<a class="skip" href="#main">Skip to content</a>
 
-      <h2>MU-Net:</h2>
-      <p>The MU-Net paper is <a href="static/2002.12257v1.pdf">here.</a></p>
-      <p>We had a camera array that took three pictures of a person in a car. We wanted to identify them through the windshield.</p>
-      <p>Part of the scheme was that we wanted to fuse these pictures together and get a "good" picture of the person's face. This couldn't be done reliably with only one camera, primarily due to things like camera glare - we could set up the polarizer lenses to block some of the glare, but the glare that was blocked would change based on how the polarizer lens was set up.</p>
-      <p>We had an algorithm that does HDR fusion - Mertens - but it wasn't performing sufficiently well for our problem.</p>
-      <p>I pointed out that we could improve upon this by developing a neural network which performs essentially this algorithm - by cleverly building a custom network with weights handpicked to initialize to that algorithm - and then train it so that it outperforms the conventional algorithm.</p>
-      <p>This worked well - the MU-Net's HDR improved the face recognition's AUROC by 37% - and it's probably one of the more theoretically interesting pieces of work I've put out.</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" stroke-width="3.5" d="M4 20 Q 32 2 60 20 Q 32 38 4 20 Z"/>
+        <circle fill="currentColor" cx="32" cy="20" r="9.5"/>
+        <circle fill="#f4f6f6" cx="32" cy="20" r="3.4"/>
+      </svg>
+      <b>Max&nbsp;Ruby</b>
+    </a>
 
-      <h2>Deep Backprojection:</h2>
-      <p>The Deep Backprojection paper is <a href="static/1807.02370v1.pdf">here.</a></p>
-      <p>The idea is that we might be able to train a neural network to do the inverse radon transform better if we feed the network an intermediate result of the standard algorithm.</p>
-      <p>This appears to have worked reasonably well; the PSNR improved by about 1.4dB on average, compared to the standard Filtered Back Projection algorithm.</p>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#now">Current work</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/Max-Ruby" rel="me noopener" target="_blank">GitHub</a>
+      <a href="static/Resume_Max_Ruby.pdf" title="Résumé (PDF)">Résumé</a>
+    </nav>
 
-      <h1>Projects:</h1>
-      <p>What follows is a list of my projects.</p>
-
-      <h2>RIFT:</h2>
-      <p>I am currently working on a toolkit for Image Forensics.</p>
-      <p>The first step of this is independent testing of some of the research in this area.</p>
-      <p>However, a few of the older, conventional tools are already implemented.</p>
-
-      <h1>Contact Info:</h1>
-      <p>It's in my resume, which is <a href="static/Max_Ruby_Resume.pdf">here</a></p>
-
-      <h2>Contact me if:</h2>
-      <p>1) You are an image science researcher who wants to collaborate.</p>
-      <p>2) You have found a bug in my code or an error in one of my projects. </p>
-      <p>3) You are an engineer/programmer working for an organization in charge of developing similar tools and have questions.</p>
-
+    <button id="theme-toggle" type="button" aria-label="Switch colour theme" aria-live="polite">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
   </div>
+</header>
 
- 
+<main id="main">
+
+  <!-- ============================================================ -->
+  <section id="top" class="hero">
+    <div class="wrap">
+      <svg class="hero-mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" stroke-width="3.5" d="M4 20 Q 32 2 60 20 Q 32 38 4 20 Z"/>
+        <circle fill="currentColor" cx="32" cy="20" r="9.5"/>
+        <circle fill="#f4f6f6" cx="32" cy="20" r="3.4"/>
+      </svg>
+
+      <h1>Max Ruby</h1>
+      <p class="hero-role">Image scientist · Austin, TX</p>
+
+      <p class="hero-lede">
+        I'm an image Scientist with 5 years of industry experience and a Master's Degree.
+	My primary strength is in the combination of pre-AI methods and modern, AI methods.
+	Due to this, I have a strong ability to handle scenarios where data is sparse.
+      </p>
+
+      <p class="cta">
+        <a href="static/Resume_Max_Ruby.pdf">Résumé (PDF)</a>
+        <a href="#publications">Read my papers</a>
+        <a href="https://github.com/Max-Ruby" rel="me noopener" target="_blank">Source code</a>
+        <a href="#contact">Get in touch</a>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="about">
+    <div class="wrap reveal">
+      <header class="section-head">
+        <span class="eyebrow">About</span>
+        <h2>What I do</h2>
+        <p>My professional work has been centered on object detection - segmentation, bounding box, and classification.
+	Most of this has been developed to be lightweight, to run on edge devices.
+	My personal work is much broader: I have recently developed a video game, which I am building into a saleable product.
+	My research is primarily in Image Forensics - I expect to have some substantial work done in that direction shortly, and I'm working on a marketable prototype for a complete system for deepfake/image forgery detection.</p>
+      </header>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="now">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">Current work</span>
+        <h2>My current personal projects</h2>
+      </header>
+
+      <div class="now">
+        <article class="reveal">
+          <time datetime="2025-11">Since Nov 2025</time>
+          <h3>Independent Game development</h3>
+          <p>Produced an arcade game in Lua and <a href="https://love2d.org" target="_blank" rel="noopener">Love2D</a>; it's a simple shmup, and I hope to use Generative AI to turn this into something that a person would actually play.</p>
+        </article>
+
+        <article class="reveal">
+          <time datetime="2022-08">Ongoing since 2022</time>
+          <h3>Image forensics</h3>
+          <p>I've been developing Image Forensics software off-and-on since 2022. I currently have a prototype, and am building a lot of the stuff that I need in order to properly test and deliver this as a marketable product.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="publications">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">Publications</span>
+        <h2>Previous work in Academia</h2>
+      </header>
+
+      <div class="cards">
+
+        <article class="card reveal">
+          <h3><a href="https://arxiv.org/abs/2002.12257" target="_blank" rel="noopener">The Mertens Unrolled Network (MU-Net): A High Dynamic Range Fusion Neural Network for Through the Windshield Driver Recognition</a></h3>
+          <p class="meta">
+            <b>SPIE</b>, Autonomous Systems: Sensors, Processing and Security for Vehicles &amp; Infrastructure · <time datetime="2020">2020</time> ·
+            Max Ruby <em>et al.</em> · <a href="https://arxiv.org/abs/2002.12257" target="_blank" rel="noopener">arXiv:2002.12257</a>
+          </p>
+          <p class="tags-inline">
+            <a class="tag" href="#skills" data-tag="HDR fusion">HDR fusion</a>
+            <a class="tag" href="#skills" data-tag="GANs">GANs</a>
+          </p>
+          <div class="abstract">
+            <p>Face recognition of vehicle occupants through windshields in unconstrained environments
+                poses a number of unique challenges ranging from glare, poor illumination, driver pose and
+                motion blur. In this paper we further develop the hardware and software components of a
+                custom vehicle imaging system to better overcome these challenges. After the build out of a
+                physical prototype system that performs High Dynamic Range (HDR) imaging, we collect a small
+                dataset of through-windshield image captures of known drivers. We then re-formulate the
+                classical Mertens-Kautz-Van Reeth HDR fusion algorithm as a pre-initialized neural network,
+                which we name the Mertens Unrolled Network (MU-Net), for the purpose of fine-tuning the HDR
+                output of through-windshield images. Reconstructed faces from this novel HDR method are then
+                evaluated and compared against other traditional and experimental HDR methods in a pre-trained
+                state-of-the-art (SOTA) facial recognition pipeline, verifying the efficacy of our approach.</p>
+              <p>Submitted 27 Feb 2020 · Joel Brogan <em>et al.</em> ·
+                <a href="https://arxiv.org/pdf/2002.12257" target="_blank" rel="noopener">arXiv PDF</a></p>
+          </div>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2002.12257" target="_blank" rel="noopener">arXiv abstract</a></li>
+            <li><a href="static/2002.12257v1.pdf">Local copy of the PDF</a></li>
+          </ul>
+          <details class="bib-toggle">
+            <summary>BibTeX</summary>
+          <pre class="bib" id="bib-munet">@misc{ruby2020munet,
+  author = {Joel Brogan and others},
+  title  = {The Mertens Unrolled Network (MU-Net): A High Dynamic
+            Range Fusion Neural Network for Through the Windshield
+            Driver Recognition},
+  year   = {2020},
+  note   = {SPIE Autonomous Systems: Sensors, Processing and Security
+            for Vehicles &amp; Infrastructure, 2020},
+  archivePrefix = {arXiv}, eprint = {2002.12257}, eprintclass = {cs.CV},
+  url     = {https://arxiv.org/abs/2002.12257}
+}</pre>
+          <p><button class="btn" type="button" data-copy="#bib-munet">Copy BibTeX</button></p>
+          </details>
+        </article>
+
+        <article class="card reveal">
+          <h3><a href="https://arxiv.org/abs/1807.02370" target="_blank" rel="noopener">Deep Back Projection for Sparse-View CT Reconstruction</a></h3>
+          <p class="meta">
+            <b>GlobalSIP</b>, 2018 · <time datetime="2018">2018</time> ·
+            D. Hye Ye, G. T. Buzzard, M. Ruby, C. A. Bouman ·
+            <a href="https://arxiv.org/abs/1807.02370" target="_blank" rel="noopener">arXiv:1807.02370</a>
+          </p>
+          <p class="tags-inline">
+            <a class="tag" href="#skills" data-tag="Medical imaging">Medical imaging</a>
+            <a class="tag" href="#skills" data-tag="CNNs">CNNs</a>
+          </p>
+          <div class="abstract">
+            <p>Filtered back projection (FBP) is a classical method for image reconstruction from sinogram
+                CT data. FBP is computationally efficient but produces lower quality reconstructions than
+                more sophisticated iterative methods, particularly when the number of views is lower than the
+                number required by the Nyquist rate. In this paper we use a deep convolutional neural network
+                (CNN) to produce high-quality reconstructions directly from sinogram data. A primary novelty of
+                our approach is that we first back project each view separately to form a stack of back
+                projections and then feed this stack as input into the convolutional neural network. These
+                single-view back projections convert the encoding of sinogram data into the appropriate spatial
+                location, which can then be leveraged by the spatial invariance of the CNN to learn the
+                reconstruction effectively. We demonstrate the benefit of our CNN based back projection on
+                simulated sparse-view CT data over classical FBP.</p>
+              <p>Submitted 6 Jul 2018 · Dong Hye Ye <em>et al.</em> ·
+                <a href="https://arxiv.org/pdf/1807.02370" target="_blank" rel="noopener">arXiv PDF</a></p>
+          </div>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/1807.02370" target="_blank" rel="noopener">arXiv abstract</a></li>
+            <li><a href="static/1807.02370v1.pdf">Local copy of the PDF</a></li>
+          </ul>
+          <details class="bib-toggle">
+            <summary>BibTeX</summary>
+          <pre class="bib" id="bib-deepproj">@misc{ruby2018deepbackproj,
+  author = {Hye Ye and others},
+  title  = {Deep Back Projection for Sparse-View CT Reconstruction},
+  year   = {2018},
+  note   = {GlobalSIP 2018},
+  archivePrefix = {arXiv}, eprint = {1807.02370}, eprintclass = {eess.IV},
+  url     = {https://arxiv.org/abs/1807.02370}
+}</pre>
+          <p><button class="btn" type="button" data-copy="#bib-deepproj">Copy BibTeX</button></p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="projects">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">Projects</span>
+        <h2>Things I've done</h2>
+      </header>
+
+      <div class="cards">
+
+        <article class="card reveal">
+          <h3><a href="https://github.com/Max-Ruby/AI_Gen_Shmup" target="_blank" rel="noopener">Arcade shmup</a></h3>
+          <p class="meta"><b>Lua / LÖVE</b> · <a href="https://love2d.org" target="_blank" rel="noopener">Love2D</a></p>
+          <p>A simple shmup, generated mostly using AI.
+	  This is largely an exercise in AI-assisted programming, and it works well enough.
+	  Right now, the primary effort on this product is going to be building it into something that can be used as a basis for making other games.</p>
+          <p><a class="tag" href="#skills" data-tag="Lua">Lua</a> <a class="tag" href="#skills" data-tag="Love2D">Love2D</a></p>
+        </article>
+
+        <article class="card reveal">
+          <h3>Deepfake and Image Forgery detection</h3>
+          <p class="meta"><b>Unpublished</b> · Python</p>
+          <p>An image forensics pipeline meant to detect forged images - either produced by AI or conventional means (such as splicing, Copy-Move Forgery, and warping). This is still an early prototype, and isn't on Github. </p>
+          <p><a class="tag" href="#skills" data-tag="CNNs">CNNs</a> <a class="tag" href="#skills" data-tag="Image forensics">Image forensics</a></p>
+        </article>
+
+        <article class="card reveal">
+          <h3>Inference rig</h3>
+          <p class="meta"><b><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a></b> </p>
+	  <p>Qwen4-35B-A3B served at ~40 tokens/s on consumer-grade hardware; this is my coding assistant, which largely produced this website.</p>
+          <p><a class="tag" href="#skills" data-tag="llama.cpp">llama.cpp</a> </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <section id="skills">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">Skills</span>
+        <p>Bolded skills have been used consistently within the past year.</p>
+      </header>
+
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <ul class="tags">
+            <li><b>Python</b></li><li><b>Lua</b></li><li><b>C</b></li><li><b>C++</b></li><li>C#</li>
+          </ul>
+        </div>
+        <div>
+          <h3>AI frameworks</h3>
+          <ul class="tags">
+            <li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li><b>llama.cpp</b></li><li>SAM</li><li>YOLOv11</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul class="tags">
+		  <li><b>OpenCV</b></li><li><b>NumPy</b></li><li>PIL</li><li>Matplotlib</li><li><b>FFmpeg</b></li><li>Blender</li><li><b>Love2D</b></li><li>Flask</li><li>Pandas</li><li>CUDA</li><li><b>Docker</b></li><li><b>Git</b></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Research areas</h3>
+          <ul class="tags">
+		<li><b>Image forensics</b></li><li><b>Computer vision</b></li><li><b>Machine learning</b></li><li>CNNs</li><li>GANs</li><li>Edge inference</li><li>HDR fusion</li><li>Medical imaging</li><li>Applied mathematics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="contact">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2>Get in touch</h2>
+      </header>
+
+      <div class="contact-grid">
+        <div>
+          <ul class="contact-list">
+            <li><span class="ic" aria-hidden="true">Git</span><a href="https://github.com/Max-Ruby" rel="me noopener" target="_blank">github.com/Max-Ruby</a></li>
+            <li><span class="ic" aria-hidden="true">Linkedin</span><a href="https://www.linkedin.com/in/max-ruby" rel="me noopener" target="_blank">linkedin.com/in/max-ruby</a></li>
+          </ul>
+          <p><a href="static/Resume_Max_Ruby.pdf" target="_blank">Resume (PDF)</a>
+        </div>
+
+        <div class="callout">
+          <h3>Reach out if</h3>
+          <ol>
+            <li>You found a bug in my code, or an error in one of my current projects — I would rather hear it than not.</li>
+            <li>You work for an organization building similar tools and have questions about how these results were obtained.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="3.5" d="M4 20 Q 32 2 60 20 Q 32 38 4 20 Z"/>
+          <circle fill="currentColor" cx="32" cy="20" r="9.5"/>
+          <circle fill="#f4f6f6" cx="32" cy="20" r="3.4"/>
+        </svg>
+        Max Ruby
+      </a>
+    </p>
+    <p class="dim">© <span data-year-start>2018</span>–<span data-year>2026</span> Max Ruby</p>
+    <p class="dim">HTML, CSS, and JS by Qwen4. <a href="https://max-ruby.github.io/Max-Ruby/" rel="canonical">max-ruby.github.io/Max-Ruby</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

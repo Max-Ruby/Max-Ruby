@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Max Ruby</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://max-ruby.github.io/Max-Ruby/404.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+  main { padding-block: clamp(3rem, 12vh, 9rem); }
+  main h1 { font-size: clamp(2.6rem, 9vw, 5.5rem); margin-bottom: .15em; }
+  main .note { margin-top: 2.5rem; }
+  code { font-family: var(--font-mono); font-size: .92em; color: var(--accent); }
+</style>
+<script>
+(function () {
+  /* Dark is the default; only a stored choice from the toggle overrides it. */
+  try {
+    var s = localStorage.getItem("mr-theme");
+    document.documentElement.dataset.theme = (s === "light" || s === "dark") ? s : "dark";
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<main class="wrap" id="main">
+
+  <svg class="hero-mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false" style="width:clamp(5rem,14vw,9rem)">
+    <path fill="none" stroke="currentColor" stroke-width="3.5" d="M4 20 Q 32 2 60 20 Q 32 38 4 20 Z"/>
+    <circle fill="currentColor" cx="32" cy="20" r="9.5"/>
+    <circle cx="32" cy="20" r="3.4" fill="#f4f6f6"/>
+  </svg>
+
+  <p class="eyebrow">HTTP 404</p>
+  <h1 style="font-size:clamp(2.6rem,9vw,5.5rem)">Nothing here.</h1>
+  <p class="hero-lede">
+    Go to the rest of the site.
+  </p>
+
+  <p class="cta">
+    <a href="./">Go to the homepage</a>
+    <a href="./#publications">Publications</a>
+    <a href="./#projects">Projects</a>
+    <a href="./#contact">Contact</a>
+    <a href="static/Resume_Max_Ruby.pdf">Résumé (PDF)</a>
+  </p>
+
+</main>
+
+</body>
+</html>
