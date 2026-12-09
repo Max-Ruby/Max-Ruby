@@ -146,14 +146,29 @@ ul[hidden] { display: none; }
 .site-header .brand b { font-size: 1.05rem; }
 
 .site-nav { display: flex; align-items: center; gap: .1rem; flex-wrap: wrap; }
-.site-nav a {
+.site-nav a,
+.site-nav button.palette-btn {
   padding: .4rem .6rem; border-radius: 999px;
   font-size: var(--step--1); font-weight: 550;
   color: var(--ink-dim); text-decoration: none; white-space: nowrap;
   transition: color var(--dur), background var(--dur);
 }
 .site-nav a:hover,
-.site-nav a[aria-current="true"] { color: var(--ink); background: var(--accent-wash); }
+.site-nav a[aria-current="true"],
+.site-nav button.palette-btn:hover { color: var(--ink); background: var(--accent-wash); }
+.site-nav button.palette-btn {
+  border: 0; background: transparent; cursor: pointer;
+  font-family: inherit; line-height: inherit;
+}
+
+/* The Palette button in the hero matches the pill links next to it. */
+.cta button.palette-btn {
+  padding: .55rem 1rem; border: 1px solid var(--accent); border-radius: 999px;
+  background: transparent; color: var(--accent); cursor: pointer;
+  font-family: inherit; font-size: var(--step--1); font-weight: 650;
+  transition: background var(--dur), color var(--dur);
+}
+.cta button.palette-btn:hover { background: var(--accent); color: var(--accent-ink); }
 
 #theme-toggle {
   width: 2rem; height: 2rem; padding: 0; border-radius: 50%;
@@ -386,6 +401,40 @@ h1, h2, h3 { text-wrap: balance; }
 }
 html.smooth { scroll-behavior: smooth; }
 
+/* 10b. Palette tool modal --------------------------------------------- */
+.modal { position: fixed; inset: 0; z-index: 60; }
+.modal[hidden] { display: none; }
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: color-mix(in srgb, #000 55%, transparent);
+  backdrop-filter: blur(4px);
+}
+.modal-panel {
+  position: relative; margin: clamp(.5rem, 2vw, 1.5rem);
+  width: calc(100% - 2 * clamp(.5rem, 2vw, 1.5rem));
+  height: calc(100% - 2 * clamp(.5rem, 2vw, 1.5rem));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.modal-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .55rem .9rem; border-bottom: 1px solid var(--line);
+  background: var(--surface); flex: 0 0 auto;
+}
+.modal-bar h2 { margin: 0; font-size: var(--step-0); flex: 1 1 auto; }
+#palette-close {
+  padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink-dim); cursor: pointer;
+  font-family: inherit; font-size: var(--step--1); font-weight: 600;
+}
+#palette-close:hover { color: var(--ink); border-color: var(--accent); }
+.modal-panel iframe {
+  flex: 1 1 auto; width: 100%; border: 0;
+  background: var(--bg); color-scheme: inherit;
+}
+body.modal-open { overflow: hidden; }
+
 /* 11. Small screens --------------------------------------------------- */
 @media (max-width: 46rem) {
   .site-header .brand b { font-size: 1rem; }
@@ -399,7 +448,7 @@ html.smooth { scroll-behavior: smooth; }
 @media print {
   :root { color-scheme: light; --bg: #fff; --ink: #000; --line: #ccc; }
   body { background: #fff; color: #111; font-size: 10.5pt; }
-  .site-header, #theme-toggle, .cta, .live, .btn, details summary::before { display: none; }
+  .site-header, #theme-toggle, .cta, .live, .btn, .modal, details summary::before { display: none; }
   details { border: 0; padding: 0; margin: .4rem 0; }
   #publications details, pre.bib { display: none; }
   a { color: #111; text-decoration: none; }

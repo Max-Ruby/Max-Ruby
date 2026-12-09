@@ -250,7 +250,42 @@
     });
   });
 
-  /* ---- 10. Keep the copyright range current ----------------- */
+  /* ---- 10. Color Palette Designer modal ----------------------- */
+  /* The tool lives in Color_Palette_Designer/index.html and is loaded
+     into an iframe only the first time the modal is opened. */
+  safe(function () {
+    var modal = D.getElementById("palette-modal");
+    if (!modal) return;
+    var frame = D.getElementById("palette-frame");
+    var openBtns = [].slice.call(D.querySelectorAll("[data-palette-open]"));
+    var closeEls = [].slice.call(D.querySelectorAll("[data-palette-close]"));
+    if (!openBtns.length) return;
+
+    function open() {
+      /* lazy-load on first use; a theme change is picked up on reload */
+      if (frame && !frame.getAttribute("src") && frame.getAttribute("data-src")) {
+        frame.setAttribute("src", frame.getAttribute("data-src"));
+      }
+      modal.hidden = false;
+      D.body.classList.add("modal-open");
+      var close = D.getElementById("palette-close");
+      if (close) close.focus();
+    }
+
+    function close() {
+      modal.hidden = true;
+      D.body.classList.remove("modal-open");
+      openBtns[0].focus();
+    }
+
+    openBtns.forEach(function (b) { b.addEventListener("click", open); });
+    closeEls.forEach(function (b) { b.addEventListener("click", close); });
+    D.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) close();
+    });
+  });
+
+  /* ---- 11. Keep the copyright range current ----------------- */
   safe(function () {
     var y = new Date().getFullYear();
     [].forEach.call(D.querySelectorAll("[data-year]"), function (el) {

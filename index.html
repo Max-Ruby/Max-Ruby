@@ -74,6 +74,7 @@
       <a href="#contact">Contact</a>
       <a href="https://github.com/Max-Ruby" rel="me noopener" target="_blank">GitHub</a>
       <a href="static/Resume_Max_Ruby.pdf" title="Résumé (PDF)">Résumé</a>
+      <button class="palette-btn" type="button" data-palette-open title="Open the Color Palette Designer">Palette</button>
     </nav>
 
     <button id="theme-toggle" type="button" aria-label="Switch colour theme" aria-live="polite">
@@ -107,6 +108,7 @@
 
       <p class="cta">
         <a href="static/Resume_Max_Ruby.pdf">Résumé (PDF)</a>
+        <button class="palette-btn" type="button" data-palette-open title="Open the Color Palette Designer">Palette tool</button>
         <a href="#publications">Read my papers</a>
         <a href="https://github.com/Max-Ruby" rel="me noopener" target="_blank">Source code</a>
         <a href="#contact">Get in touch</a>
@@ -254,6 +256,9 @@
           </details>
         </article>
       </div>
+
+      <p class="note"><em>Note:</em> a third body of work — an earlier version of this site's homepage —
+        is preserved at <a href="archive/index-2018.html">archive/index-2018.html</a>.</p>
     </div>
   </section>
 
@@ -270,25 +275,33 @@
         <article class="card reveal">
           <h3><a href="https://github.com/Max-Ruby/AI_Gen_Shmup" target="_blank" rel="noopener">Arcade shmup</a></h3>
           <p class="meta"><b>Lua / LÖVE</b> · <a href="https://love2d.org" target="_blank" rel="noopener">Love2D</a></p>
-          <p>A simple shmup, generated mostly using AI.
-	  This is largely an exercise in AI-assisted programming, and it works well enough.
+          <p>A simple shmup, generated largely using AI.
+	  This is largely a practice in AI-assisted programming, and it works well enough.
 	  Right now, the primary effort on this product is going to be building it into something that can be used as a basis for making other games.</p>
           <p><a class="tag" href="#skills" data-tag="Lua">Lua</a> <a class="tag" href="#skills" data-tag="Love2D">Love2D</a></p>
         </article>
 
         <article class="card reveal">
-          <h3>Deepfake and Image Forgery detection</h3>
-          <p class="meta"><b>Unpublished</b> · Python</p>
-          <p>An image forensics pipeline meant to detect forged images - either produced by AI or conventional means (such as splicing, Copy-Move Forgery, and warping). This is still an early prototype, and isn't on Github. </p>
+          <h3>Deepfake and Image Forgery Detection</h3>
+          <p>An image forensics pipeline meant to detect forged images - either produced by AI or conventional means (such as splicing, Copy-Move Forgery, and warping). This is still an early prototype that isn't on Github.</p>
           <p><a class="tag" href="#skills" data-tag="CNNs">CNNs</a> <a class="tag" href="#skills" data-tag="Image forensics">Image forensics</a></p>
         </article>
 
         <article class="card reveal">
-          <h3>Inference rig</h3>
-          <p class="meta"><b><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a></b> </p>
-	  <p>Qwen4-35B-A3B served at ~40 tokens/s on consumer-grade hardware; this is my coding assistant, which largely produced this website.</p>
-          <p><a class="tag" href="#skills" data-tag="llama.cpp">llama.cpp</a> </p>
+          <h3>Local AI coding assistant</h3>
+          <p class="meta"><b><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a></b></p>
+          <p>Qwen4-35B-A3B served at ~55 tokens/s on consumer-grade hardware; this is my coding assisant, which largely produced this website.</p>
+          <p><a class="tag" href="#skills" data-tag="llama.cpp">llama.cpp</a> <a class="tag" href="#skills" data-tag="Edge inference">Edge inference</a></p>
         </article>
+
+        <article class="card reveal">
+          <h3>Color Palette Designer</h3>
+          <p class="meta"><b><a href="https://github.com/Max-Ruby/Color_Palette_Designer" target="_blank" rel="noopener">Link</a></b></p>
+          <p>A very simple color palette designer, very similar to what one would find in Photoshop. The primary difference is that it implements CIELAB, OKLAB, and CIECAM algorithms. This was largely made because I kept using these spaces to make color palettes and wanted a tool to do it.</p>
+          <p><a class="tag" href="#skills" data-tag="Image Science">Image Science</a></p>
+        </article>
+
+
       </div>
     </div>
   </section>
@@ -324,7 +337,7 @@
         <div>
           <h3>Research areas</h3>
           <ul class="tags">
-		<li><b>Image forensics</b></li><li><b>Computer vision</b></li><li><b>Machine learning</b></li><li>CNNs</li><li>GANs</li><li>Edge inference</li><li>HDR fusion</li><li>Medical imaging</li><li>Applied mathematics</li>
+		  <li><b>Image forensics</b></li><li><b>Computer vision</b></li><li><b>Machine learning</b></li><li>CNNs</li><li>GANs</li><li>Edge inference</li><li>HDR fusion</li><li>Medical imaging</li><li>Applied mathematics</li><li>Image Science</li>
           </ul>
         </div>
       </div>
@@ -377,6 +390,18 @@
     <p class="dim">HTML, CSS, and JS by Qwen4. <a href="https://max-ruby.github.io/Max-Ruby/" rel="canonical">max-ruby.github.io/Max-Ruby</a></p>
   </div>
 </footer>
+
+<!-- Color Palette Designer, opened from the header/hero Palette button. -->
+<div id="palette-modal" class="modal" hidden>
+  <div class="modal-backdrop" data-palette-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="palette-modal-title">
+    <div class="modal-bar">
+      <h2 id="palette-modal-title">Color Palette Designer</h2>
+      <button id="palette-close" type="button" data-palette-close aria-label="Close the Color Palette Designer">Close&nbsp;✕</button>
+    </div>
+    <iframe id="palette-frame" data-src="Color_Palette_Designer/index.html" title="Color Palette Designer"></iframe>
+  </div>
+</div>
 
 <script src="assets/js/main.js" defer></script>
 </body>
