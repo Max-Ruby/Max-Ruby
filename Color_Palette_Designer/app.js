@@ -1315,52 +1315,69 @@ function renderInstance(inst) {
 
 const SWATH_SIZE = 440;
 
-/** Fill the wheel as `k` pie segments (starting at 12 o'clock) up to radius `rad`. */
-function fillSegments(ctx, cx, cy, rad, k, hexes) {
-	for (let i = 0; i < k; i++) {
-		const a0 = -Math.PI / 2 + (i * 2 * Math.PI) / k;
-		const a1 = a0 + (2 * Math.PI) / k;
-		if (k === 1) {
-			// Single color: a plain circle — no spoke from the center.
-			ctx.beginPath();
-			ctx.arc(cx, cy, rad, 0, 2 * Math.PI);
-		} else {
-			ctx.beginPath();
-			ctx.moveTo(cx, cy);
-			ctx.arc(cx, cy, rad, a0, a1);
-			ctx.closePath();
-		}
-		ctx.fillStyle = hexes[i];
-		ctx.fill();
-		// Stroke with the shape's own fill: covers antialiasing seams
-		// between neighbours without drawing a visible boundary line.
-		ctx.lineWidth = 1.5;
-		ctx.strokeStyle = hexes[i];
-		ctx.stroke();
-	}
-}
-
-/** Fill a filled circle centered at (cx,cy). */
-function fillDot(ctx, cx, cy, r, hex) {
-	ctx.beginPath();
-	ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+/** Fill an axis-aligned rectangle from (x0,y0) to (x1,y1). */
+function fillRect(ctx, x0, y0, x1, y1, hex) {
 	ctx.fillStyle = hex;
-	ctx.fill();
-	ctx.lineWidth = 1.5;
-	ctx.strokeStyle = hex;
-	ctx.stroke();
+	ctx.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0));
 }
 
 /**
- * Draw the palette as a single swath:
- *  - 1–3 colors: a wheel broken into one, two, or three segments.
- *  - 4 colors:   a three-segment wheel with the fourth color in a circle in the center.
- *  - 5 colors:   the same, plus the fifth color as an outer ring and as a large
- *                dot inside the center circle.
- *  - 6 colors:   the same, plus the sixth color as a dot in each region except
- *                the outer ring: on the boundaries between the three wheel
- *                colors, at the bottom of the center circle, and overlaid on
- *                the center dot.
+ * The triadic layout: the first two colors are squares side by side in the
+ * top half; the third color is a rectangle below them. `inset` shrinks the
+ * layout inward from the swath edges; it is used by the pentadic ring.
+ * Each shape is stroked with its own fill so seams between neighbours disappear.
+ */
+function drawTriad(ctx, x0, y0, x1, y1, inset, hexes) {
+	const tx0 = x0 + inset;
+	const ty0 = y0 + inset;
+	const tx1 = x1 - inset;
+	const ty1 = y1 - inset;
+	const half = (tx1 - tx0) / 2;
+	const midY = (ty0 + ty1) / 2;
+	for (let i = 0; i < 3; i++) {
+		const [rx0, ry0, rx1, ry1] =
+			i === 0 ? [tx0, ty0, tx0 + half, midY]
+			: i === 1 ? [tx0 + half, ty0, tx1, midY]
+			: [tx0, midY, tx1, ty1];
+		const hex = hexes[i];
+		fillRect(ctx, rx0, ry0, rx1, ry1, hex);
+		ctx.lineWidth = 1.5;
+		ctx.strokeStyle = hex;
+		ctx.strokeRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
+	}
+}
+
+/**
+ * Split a square into `k` equal vertical columns (left to right), one per color.
+ * Each column is stroked with its own fill so seams between neighbours disappear.
+ */
+function fillCols(ctx, x0, y0, size, k, hexes) {
+	const w = size / k;
+	for (let i = 0; i < k; i++) {
+		fillRect(ctx, x0 + w * i, y0, x0 + w * (i + 1), y0 + size, hexes[i]);
+		ctx.lineWidth = 1.5;
+		ctx.strokeStyle = hexes[i];
+		ctx.strokeRect(x0 + w * i, y0, w, size);
+	}
+}
+
+/**
+ * Draw the palette as a single swath. Every shape in the swath is a rectangle:
+ *  - 1–2 colors: one square split into that many equal vertical columns.
+ *  - 3 colors (Triadic): the first two colors are squares side by side in the
+ *                top half; the third color is a rectangle below them.
+ *  - 4 colors (Tetradic): the triadic layout for the first three colors, with
+ *                the fourth color in a smaller center square.
+ *  - 5 colors (Pentadic): the triadic layout for the first three colors, with
+ *                the fifth color forming a square ring around them and a
+ *                square inside the fourth color's square. The fourth color's
+ *                square is the same size as in the tetradic pattern.
+ *  - 6 colors (Hexadic): the pentadic pattern, plus the sixth color as one
+ *                thin vertical rectangle rising from the bottom of the lowest
+ *                box up to the middle of the boundary between the first and
+ *                second colors (the vertical line between the two top
+ *                squares). It penetrates the center square but does not fully
+ *                cover it.
  */
 function renderSwath() {
 	if (!state.swathEls) return;
@@ -1374,66 +1391,68 @@ function renderSwath() {
 	const n = pal.length;
 	const hexes = pal.map(p => CS.linToHex(p.lin));
 
-	const cx = W / 2;
-	const cy = H / 2;
-	const R = Math.min(W, H) / 2 - 2;
+	const S = Math.min(W, H) - 4;
+	const x0 = (W - S) / 2;
+	const y0 = (H - S) / 2;
+	const x1 = x0 + S;
+	const y1 = y0 + S;
 
-	// 1–3 colors: plain segmented wheel.
-	if (n <= 3) {
-		fillSegments(ctx, cx, cy, R, n, hexes);
+	// 1–2 colors: the square split into equal vertical columns.
+	if (n <= 2) {
+		fillCols(ctx, x0, y0, S, n, hexes);
 		return;
 	}
 
-	// 4+ colors: three-segment wheel + center circle; 5/6 add an outer ring.
-	let rad = R;
-	if (n >= 5) {
-		// Outer ring (fifth color): annulus from R inward. Fill and stroke the
-		// two circles as separate paths so no connector tick is drawn.
-		const t = R * 0.14;
-		ctx.beginPath();
-		ctx.arc(cx, cy, R, 0, 2 * Math.PI);
-		ctx.arc(cx, cy, R - t, 0, 2 * Math.PI, true);
-		ctx.fillStyle = hexes[4];
-		ctx.fill("evenodd");
-		// Outline the ring with its own fill so its edges blend into the
-		// colours inside and outside it.
-		ctx.lineWidth = 1.5;
-		ctx.strokeStyle = hexes[4];
-		for (const rr of [R, R - t]) {
-			ctx.beginPath();
-			ctx.arc(cx, cy, rr, 0, 2 * Math.PI);
-			ctx.stroke();
-		}
-		rad = R - t;
+	// 3 colors (Triadic): the plain triadic layout.
+	if (n === 3) {
+		drawTriad(ctx, x0, y0, x1, y1, 0, hexes);
+		return;
 	}
-	fillSegments(ctx, cx, cy, rad, 3, hexes);
 
-	// Center circle for the fourth color (stays inside the wheel).
-	const half = rad * 0.38;
-	fillDot(ctx, cx, cy, half, hexes[3]);
-
-	/** Fill a dot with the sixth color. */
-	const dot6 = (x, y, r) => fillDot(ctx, x, y, r, hexes[5]);
+	// 4+ colors (Tetradic/Pentadic/Hexadic): the triadic layout for the first
+	// three colors, then the fourth color's center square and the extras.
+	// Center-square geometry for the fourth color (inset from the swath edge).
+	// Tetradic, pentadic, and hexadic all use the same center-square size.
+	const t = S * 0.25;
+	const ix0 = x0 + t;
+	const iy0 = y0 + t;
+	const ix1 = x1 - t;
+	const iy1 = y1 - t;
 
 	if (n >= 5) {
-		if (n === 6) {
-			// Sixth color: a small dot on each boundary between two wheel
-			// colors (the segment boundaries, starting at 12 o'clock).
-			for (let i = 0; i < 3; i++) {
-				const ab = -Math.PI / 2 + (i * 2 * Math.PI) / 3;
-				const d = rad * 0.6;
-				dot6(cx + d * Math.cos(ab), cy + d * Math.sin(ab), rad * 0.11);
-			}
-			// A smaller dot at the bottom of the center circle.
-			dot6(cx, cy + half * 0.66, half * 0.16);
-		}
-		// Dot of the fifth color inside the center circle.
-		const dotR = half * 0.42;
-		fillDot(ctx, cx, cy, dotR, hexes[4]);
-		if (n === 6) {
-			// Sixth color: a dot overlaid on the fifth-color dot.
-			dot6(cx, cy, dotR * 0.45);
-		}
+		// Pentadic/Hexadic: the fifth color first fills the whole square, then
+		// the triadic layout is drawn inset inside it, leaving a square ring of
+		// the fifth color around the first, second, and third colors.
+		const t5 = S * 0.1;
+		fillRect(ctx, x0, y0, x1, y1, hexes[4]);
+		drawTriad(ctx, x0, y0, x1, y1, t5, hexes);
+	} else {
+		drawTriad(ctx, x0, y0, x1, y1, 0, hexes);
+	}
+
+	// Center square for the fourth color.
+	fillRect(ctx, ix0, iy0, ix1, iy1, hexes[3]);
+
+	if (n >= 5) {
+		// Pentadic/Hexadic: a square of the fifth color inside the fourth
+		// color's square.
+		const s5 = (ix1 - ix0) * 0.42;
+		const cx = (ix0 + ix1) / 2;
+		const cy = (iy0 + iy1) / 2;
+		fillRect(ctx, cx - s5 / 2, cy - s5 / 2, cx + s5 / 2, cy + s5 / 2, hexes[4]);
+	}
+
+	if (n === 6) {
+		// The middle of the boundary between the first and second colors: in the
+		// triadic layout those two squares meet along the vertical line at the
+		// horizontal center, from the top edge down to the midline, so its
+		// middle is at (center, y0 + S/4).
+		const bMid = { x: W / 2, y: y0 + S / 4 };
+		// Sixth color: a thin vertical rectangle from the bottom of the lowest
+		// box up to that midpoint. Its top edge lies inside the center square,
+		// so it penetrates the center square without covering it.
+		const bandW = (ix1 - ix0) * 0.2;
+		fillRect(ctx, bMid.x - bandW / 2, bMid.y, bMid.x + bandW / 2, y1, hexes[5]);
 	}
 }
 
@@ -1443,10 +1462,14 @@ function buildSwath(section) {
 		el(
 			"p",
 			"help",
-			"The color palette. For one, two, or three colors this is just a " +
-				"wheel; four colors add a center circle; five add an outer ring and an " +
-				"inner dot; six add a dot in every region but the outer ring." +
-				" This was made so that every color shares a boundary with every other color." ,
+			"The color palette. Every shape here is a rectangle. One or two " +
+				"colors split the square into columns; from three colors up the first " +
+				"three always form two squares on top with a rectangle below. Four " +
+				"colors add a smaller inner square; five ring the first three colors " +
+				"and put a square inside the inner square; six is the five-color " +
+				"pattern plus a thin rectangle rising from the bottom into the " +
+				"center. This was made so that every color shares a boundary with " +
+				"every other color." ,
 		),
 	);
 	const wrap = el("div", "swath-wrap");
